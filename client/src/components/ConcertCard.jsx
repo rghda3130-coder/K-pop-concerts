@@ -1,14 +1,21 @@
-function ConcertCard({ concert }) {
+import concertsData from "../data/concerts";
+
+function ConcertCard({ concert, user, onDelete }) {
+  const image = concertsData.find(
+    (item) => item.artist === concert.artist
+  );
+
   return (
     <article className="card">
       <div className="card-img">
         <img
-          src={`/images/${concert.id}.jpg`}
+          src={`/images/${image?.id}.jpg`}
           alt={concert.artist}
           onError={(e) => (e.target.style.display = "none")}
         />
         <span className="badge">{concert.type}</span>
       </div>
+
       <div className="card-body">
         <h3>{concert.artist}</h3>
         <p className="tour">{concert.tour}</p>
@@ -16,6 +23,14 @@ function ConcertCard({ concert }) {
         <p>{concert.venue}</p>
         <p>{concert.date}</p>
         <p className="price">${concert.price}</p>
+        {user && user.id === concert.owner && (
+  <button
+    className="btn btn-outline"
+    onClick={() => onDelete(concert._id)}
+  >
+    Delete
+  </button>
+)}
       </div>
     </article>
   );

@@ -1,6 +1,6 @@
 import ConcertCard from "./ConcertCard";
 
-function ConcertList({ concerts }) {
+function ConcertList({ concerts, user, onDelete }) {
   if (concerts.length === 0) {
     return <p className="empty">No concerts found.</p>;
   }
@@ -8,7 +8,12 @@ function ConcertList({ concerts }) {
   return (
     <div className="grid">
       {concerts.map((c) => (
-        <ConcertCard key={c.id} concert={c} />
+     <ConcertCard
+  key={c._id}
+  concert={c}
+  user={user}
+  onDelete={onDelete}
+/>
       ))}
     </div>
   );
