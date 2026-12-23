@@ -65,8 +65,6 @@ function Home() {
       {loading && <p>Loading concerts...</p>}
       {error && <p>{error}</p>}
 
-      {!loading && !error && <ConcertList concerts={visible} />}
-
       {!loading && !error && (
   <ConcertList
     concerts={visible}
