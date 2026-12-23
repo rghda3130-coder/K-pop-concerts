@@ -4,12 +4,13 @@ function ConcertCard({ concert, user, onDelete }) {
   const image = concertsData.find(
     (item) => item.artist === concert.artist
   );
+  const imagePath = concert.image || `/images/${image?.id}.jpg`;
 
   return (
     <article className="card">
       <div className="card-img">
         <img
-          src={`/images/${image?.id}.jpg`}
+          src={imagePath}
           alt={concert.artist}
           onError={(e) => (e.target.style.display = "none")}
         />
