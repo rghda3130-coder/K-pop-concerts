@@ -1,6 +1,8 @@
 import concertsData from "../data/concerts";
+import { useNavigate } from "react-router-dom";
 
 function ConcertCard({ concert, user, onDelete }) {
+  const navigate = useNavigate();
   const image = concertsData.find(
     (item) => item.artist === concert.artist
   );
@@ -24,13 +26,22 @@ function ConcertCard({ concert, user, onDelete }) {
         <p>{concert.venue}</p>
         <p>{concert.date}</p>
         <p className="price">${concert.price}</p>
-        {user && user.id === concert.owner && (
-  <button
-    className="btn btn-outline"
-    onClick={() => onDelete(concert._id)}
-  >
-    Delete
-  </button>
+      {user && user.id === concert.owner && (
+  <>
+    <button
+      className="btn btn-outline"
+      onClick={() => navigate(`/edit-concert/${concert._id}`)}
+    >
+      Edit
+    </button>
+
+    <button
+      className="btn btn-outline"
+      onClick={() => onDelete(concert._id)}
+    >
+      Delete
+    </button>
+  </>
 )}
       </div>
     </article>
