@@ -21,7 +21,9 @@ function Header() {
 
       <div className="auth-buttons">
         {loading ? null : user ? (
-          <>
+          <><NavLink to="/add-concert" className="btn btn-solid">
+          Add Concert
+          </NavLink>
             <span className="greeting">Hi, {user.name}</span>
             <button className="btn btn-outline" onClick={handleLogout}>
               Logout

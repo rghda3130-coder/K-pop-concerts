@@ -19,7 +19,6 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/add-concert" element={<AddConcert />} />
           <Route path="/edit-concert/:id" element={<EditConcert />} />
-          <Route path="/edit-concert/:id" element={<EditConcert />} />
         </Routes>
       </main>
     </>
