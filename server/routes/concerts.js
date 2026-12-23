@@ -49,7 +49,10 @@ router.put("/:id", requireAuth, async (req, res) => {
   try {
     const concert = await Concert.findOneAndUpdate(
       { _id: req.params.id, owner: req.userId },
-      req.body,
+     {
+  ...req.body,
+  owner: req.userId
+},
       { new: true, runValidators: true }
     );
 
