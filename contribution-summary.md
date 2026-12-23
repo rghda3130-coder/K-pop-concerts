@@ -2,29 +2,56 @@ Sadeel Al Harahshah – Student ID: 2338076
 
 Main responsibilities:
 
-Developed and improved the About page.
-Added new concert groups and images.
-Updated concert data and content.
-Improved Login and Register page styling.
-Prepared and updated the project README.
+Developed and improved the About page.  
+Added new concert groups and images.  
+Updated concert data and content.  
+Improved Login and Register page styling.  
+Prepared and updated the project README.  
 Participated in testing and reviewing application features.
+
+Developed concert management features, including the Concert model and CRUD routes.  
+Added concert ownership and protected concert update and delete operations.  
+Added an image field to the Concert model and created a script to update concert images.  
+Developed the Edit Concert page and added Edit and Delete buttons for concert owners.  
+Added the Add Concert link to the navigation bar.  
+Fixed the duplicate concert list issue.  
+Added a Reset button to the concert filters to address the professor's feedback.  
+Tested the new features and checked that they worked correctly.
 
 Important files or features:
 
-About page
-Login page
-Register page
-Concert data management
-Concert images
-Project documentation
+About page  
+Login page  
+Register page  
+Concert data management  
+Concert images  
+Project documentation  
+Concert model  
+Concert CRUD routes  
+Concert image update script  
+Edit Concert page  
+ConcertCard component  
+Header navigation  
+Concert filters and Reset button  
+Concert owner permissions
 
 Representative commits or pull requests:
 
-Add my name to About page.
-Improve About page.
-Add project README.
-Add new concert groups.
-Improve Login and Register styling.
+Add my name to About page.  
+Improve About page.  
+Add project README.  
+Add new concert groups.  
+Improve Login and Register styling.  
+Add concert management features.  
+Add image field to concert model.  
+Protect concert owner when updating.  
+Use concert image paths from database.  
+Add script to update concert images.  
+Add concert edit page.  
+Add edit button for concert owner.  
+Fix duplicate concert list.  
+Add Add Concert link to header.  
+Add reset button to concert filters.
 
 Raghad Hussein Dakhalala Alsbehat – Student ID: 2338089
 
