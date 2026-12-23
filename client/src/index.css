@@ -58,7 +58,14 @@ body {
 .auth-buttons {
   display: flex;
   flex-direction: row;
-  gap: 0.6rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.greeting {
+  color: var(--pink-light);
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .btn {
@@ -69,7 +76,10 @@ body {
   font-size: 0.95rem;
   border: 2px solid var(--pink);
 }
-
+button.btn {
+  font-family: inherit;
+  cursor: pointer;
+}
 .btn-outline {
   color: var(--pink);
   background: transparent;
@@ -295,7 +305,6 @@ body {
   color: var(--pink-light);
   line-height: 1.6;
 }
-
 /* ---------- Mobile ---------- */
 @media (max-width: 600px) {
   .header {
@@ -306,4 +315,10 @@ body {
   .logo {
     margin-right: 0;
   }
+}
+
+/* ---------- Errors ---------- */
+.error {
+  color: #ff6b6b;
+  margin: 0 0 0.5rem;
 }

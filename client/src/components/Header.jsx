@@ -1,6 +1,15 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 function Header() {
+  const { user, loading, logout } = useAuth();
+  const navigate = useNavigate();
+
+  async function handleLogout() {
+    await logout();
+    navigate("/");
+  }
+
   return (
     <header className="header">
       <h1 className="logo">K-Pop Concerts</h1>
@@ -11,8 +20,19 @@ function Header() {
       </nav>
 
       <div className="auth-buttons">
-        <NavLink to="/login" className="btn btn-outline">Login</NavLink>
-        <NavLink to="/register" className="btn btn-solid">Register</NavLink>
+        {loading ? null : user ? (
+          <>
+            <span className="greeting">Hi, {user.name}</span>
+            <button className="btn btn-outline" onClick={handleLogout}>
+              Logout
+            </button>
+          </>
+        ) : (
+          <>
+            <NavLink to="/login" className="btn btn-outline">Login</NavLink>
+            <NavLink to="/register" className="btn btn-solid">Register</NavLink>
+          </>
+        )}
       </div>
     </header>
   );
