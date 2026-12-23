@@ -5,6 +5,7 @@ import cors from "cors";
 import session from "express-session";
 import MongoStore from "connect-mongo";
 import authRoutes from "./routes/auth.js";
+import concertRoutes from "./routes/concerts.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -32,7 +33,7 @@ app.use(
 
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 app.use("/api/auth", authRoutes);
-// سديل ضيفي هون: app.use("/api/concerts", concertRoutes);
+app.use("/api/concerts", concertRoutes);
 
 mongoose
   .connect(process.env.MONGODB_URI)
