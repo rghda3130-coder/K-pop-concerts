@@ -1,17 +1,20 @@
 import { useEffect, useState } from "react";
 import { api } from "../api";
+import { useAuth } from "../context/AuthContext";
 import FilterControls from "../components/FilterControls";
 import ConcertList from "../components/ConcertList";
 
 function Home() {
+  const { user } = useAuth();
   const [records, setRecords] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [actionError, setActionError] = useState("");
   const [search, setSearch] = useState("");
   const [type, setType] = useState("All");
-  const [sortBy, setSortBy] = useState("id");
+  const [sortBy, setSortBy] = useState("artist");
 
-  // يجيب الحفلات من السيرفر مرة وحدة لما الصفحة تفتح
+  // يجيب الحفلات من السيرفر مرة وحدة
   useEffect(() => {
     api("/api/concerts")
       .then(setRecords)
@@ -19,14 +22,21 @@ function Home() {
       .finally(() => setLoading(false));
   }, []);
 
-  function resetFilters() {
-    setSearch("");
-    setType("All");
-    setSortBy("id");
+  async function handleDelete(id) {
+    if (!window.confirm("Are you sure you want to delete this concert?")) {
+      return;
+    }
+    setActionError("");
+    try {
+      await api(`/api/concerts/${id}`, { method: "DELETE" });
+      setRecords(records.filter((c) => c._id !== id));
+    } catch (err) {
+      setActionError(err.message);
+    }
   }
 
   const term = search.toLowerCase();
-  const sortKey = sortBy === "id" ? "_id" : sortBy; // الترتيب الافتراضي صار حسب _id
+  const sortKey = sortBy === "id" ? "_id" : sortBy;
 
   const visible = records
     .filter(
@@ -35,7 +45,12 @@ function Home() {
         c.city.toLowerCase().includes(term)
     )
     .filter((c) => type === "All" || c.type === type)
-    .sort((a, b) => (a[sortKey] > b[sortKey] ? 1 : -1));
+    .sort((a, b) => {
+      const x = a[sortKey];
+      const y = b[sortKey];
+      if (typeof x === "string") return x.localeCompare(y);
+      return x > y ? 1 : x < y ? -1 : 0;
+    });
 
   if (loading) {
     return (
@@ -64,10 +79,8 @@ function Home() {
         sortBy={sortBy}
         setSortBy={setSortBy}
       />
-      <button className="btn btn-outline" onClick={resetFilters}>
-        Reset
-      </button>
-      <ConcertList concerts={visible} />
+      {actionError && <p className="error">{actionError}</p>}
+      <ConcertList concerts={visible} user={user} onDelete={handleDelete} />
     </div>
   );
 }

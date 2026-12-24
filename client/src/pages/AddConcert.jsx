@@ -1,0 +1,70 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { api } from "../api";
+
+function AddConcert() {
+  const navigate = useNavigate();
+
+  const [concert, setConcert] = useState({
+    artist: "",
+    tour: "",
+    type: "",
+    city: "",
+    country: "",
+    venue: "",
+    date: "",
+    price: "",
+    description: ""
+  });
+
+  const [error, setError] = useState("");
+
+  function handleChange(e) {
+    setConcert({
+      ...concert,
+      [e.target.name]: e.target.value
+    });
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+
+    try {
+      await api("/api/concerts", {
+        method: "POST",
+        body: {
+          ...concert,
+          price: Number(concert.price)
+        }
+      });
+
+      navigate("/");
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  return (
+    <div className="page">
+      <h2>Add Concert</h2>
+
+     <form className="form concert-form" onSubmit={handleSubmit}>
+        <input name="artist" placeholder="Artist" value={concert.artist} onChange={handleChange} required />
+        <input name="tour" placeholder="Tour" value={concert.tour} onChange={handleChange} required />
+        <input name="type" placeholder="Type" value={concert.type} onChange={handleChange} required />
+        <input name="city" placeholder="City" value={concert.city} onChange={handleChange} required />
+        <input name="country" placeholder="Country" value={concert.country} onChange={handleChange} required />
+        <input name="venue" placeholder="Venue" value={concert.venue} onChange={handleChange} required />
+        <input name="date" type="date" value={concert.date} onChange={handleChange} required />
+        <input name="price" type="number" placeholder="Price" value={concert.price} onChange={handleChange} min="0" required />
+        <textarea name="description" placeholder="Description" value={concert.description} onChange={handleChange} />
+
+        <button type="submit">Add Concert</button>
+      </form>
+
+      {error && <p>{error}</p>}
+    </div>
+  );
+}
+
+export default AddConcert;

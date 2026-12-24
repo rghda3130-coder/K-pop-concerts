@@ -11,6 +11,7 @@ const concertSchema = new mongoose.Schema(
     date: { type: Date, required: true },
     price: { type: Number, required: true, min: 0 },
     description: { type: String },
+    image: { type: String },
 
     owner: {
       type: mongoose.Schema.Types.ObjectId,

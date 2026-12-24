@@ -322,3 +322,39 @@ button.btn {
   color: #ff6b6b;
   margin: 0 0 0.5rem;
 }
+/* ---------- Add Concert ---------- */
+.concert-form {
+  max-width: 650px;
+  margin: 2rem auto;
+}
+
+.concert-form input,
+.concert-form textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid var(--pink-dark);
+  border-radius: 8px;
+  background: #080808;
+  color: var(--pink-light);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.concert-form input::placeholder,
+.concert-form textarea::placeholder {
+  color: var(--pink-dark);
+}
+
+.concert-form input:focus,
+.concert-form textarea:focus {
+  outline: 2px solid var(--pink);
+}
+
+.concert-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.concert-form input[type="date"] {
+  color-scheme: dark;
+}
