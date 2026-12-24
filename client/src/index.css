@@ -135,6 +135,12 @@ button.btn {
 .controls input {
   flex: 1 1 220px;
 }
+.controls input:focus,
+.controls select:focus {
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+  border-color: var(--pink);
+}
 
 /* ---------- Cards ---------- */
 .grid {
@@ -343,7 +349,23 @@ button.btn {
   font-family: inherit;
   font-size: 1rem;
 }
+.concert-form select {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--pink-dark);
+  border-radius: 8px;
+  background: #080808;
+  color: var(--pink-light);
+  font-family: inherit;
+  font-size: 1rem;
+}
 
+.concert-form select:focus {
+  outline: none;
+  border-color: var(--pink);
+  box-shadow: 0 0 0 2px var(--pink-dark);
+}
 .concert-form input::placeholder,
 .concert-form textarea::placeholder {
   color: var(--pink-dark);

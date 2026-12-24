@@ -51,7 +51,12 @@ function AddConcert() {
      <form className="form concert-form" onSubmit={handleSubmit}>
         <input name="artist" placeholder="Artist" value={concert.artist} onChange={handleChange} required />
         <input name="tour" placeholder="Tour" value={concert.tour} onChange={handleChange} required />
-        <input name="type" placeholder="Type" value={concert.type} onChange={handleChange} required />
+        <select name="type" value={concert.type} onChange={handleChange} required>
+  <option value="">Select type</option>
+  <option value="Girl Group">Girl Group</option>
+  <option value="Boy Group">Boy Group</option>
+  <option value="Solo">Solo</option>
+</select>
         <input name="city" placeholder="City" value={concert.city} onChange={handleChange} required />
         <input name="country" placeholder="Country" value={concert.country} onChange={handleChange} required />
         <input name="venue" placeholder="Venue" value={concert.venue} onChange={handleChange} required />
