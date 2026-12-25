@@ -12,4 +12,6 @@ Submitted Commit Hash:
 a4dd8d5bf6feb30feb34fb0eb41db565e2e599e8
 
 Deployed Front-End URL:
-https://k-pop-concerts.onrender.com
+https://k-pop-concerts.onrender.com/
+
+DEPLOYED API BASE URL: https://kpop-api-8ycp.onrender.com
