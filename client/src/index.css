@@ -371,3 +371,25 @@ button.btn {
 .concert-form input[type="date"] {
   color-scheme: dark;
 }
+
+.concert-form select {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid var(--pink-dark);
+  border-radius: 8px;
+  background: #080808;
+  color: var(--pink-light);
+  font-family: inherit;
+  font-size: 1rem;
+  color-scheme: dark;
+}
+
+.concert-form select option {
+  background: #080808;
+  color: var(--pink-light);
+}
+
+.concert-form select:focus {
+  outline: 2px solid var(--pink);
+}

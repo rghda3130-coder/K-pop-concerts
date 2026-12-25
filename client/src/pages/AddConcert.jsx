@@ -14,7 +14,8 @@ function AddConcert() {
     venue: "",
     date: "",
     price: "",
-    description: ""
+    description: "",
+    image: ""
   });
 
   const [error, setError] = useState("");
@@ -26,17 +27,14 @@ function AddConcert() {
     });
   }
 
-  async function handleSubmit(e) {
+   async function handleSubmit(e) {
     e.preventDefault();
 
     try {
-      await api("/api/concerts", {
-        method: "POST",
-        body: {
-          ...concert,
-          price: Number(concert.price)
-        }
-      });
+      const body = { ...concert, price: Number(concert.price) };
+      if (!body.image) delete body.image;
+
+      await api("/api/concerts", { method: "POST", body });
 
       navigate("/");
     } catch (err) {
@@ -62,6 +60,13 @@ function AddConcert() {
         <input name="venue" placeholder="Venue" value={concert.venue} onChange={handleChange} required />
         <input name="date" type="date" value={concert.date} onChange={handleChange} required />
         <input name="price" type="number" placeholder="Price" value={concert.price} onChange={handleChange} min="0" required />
+<input
+  name="image"
+  type="url"
+  placeholder="Image URL (optional)"
+  value={concert.image}
+  onChange={handleChange}
+/>
         <textarea name="description" placeholder="Description" value={concert.description} onChange={handleChange} />
 
         <button type="submit">Add Concert</button>

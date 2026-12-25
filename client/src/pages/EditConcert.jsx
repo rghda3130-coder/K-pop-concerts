@@ -15,7 +15,8 @@ function EditConcert() {
     venue: "",
     date: "",
     price: "",
-    description: ""
+    description: "",
+    image: ""
   });
 
   const [error, setError] = useState("");
@@ -27,6 +28,7 @@ function EditConcert() {
 
         setConcert({
           ...data,
+          image: data.image || "",
           date: data.date.slice(0, 10)
         });
       } catch (err) {
@@ -80,6 +82,7 @@ function EditConcert() {
         <input name="venue" placeholder="Venue" value={concert.venue} onChange={handleChange} required />
         <input name="date" type="date" value={concert.date} onChange={handleChange} required />
         <input name="price" type="number" placeholder="Price" value={concert.price} onChange={handleChange} min="0" required />
+        <input name="image" type="url" placeholder="Image URL (optional)"  value={concert.image} onChange={handleChange} />
         <textarea name="description" placeholder="Description" value={concert.description} onChange={handleChange} />
 
         <button type="submit">Save Changes</button>
