@@ -57,30 +57,43 @@ Raghad Hussein Dakhalala Alsbehat – Student ID: 2338089
 
 Main responsibilities:
 
+Milestone 1 (React):
 Developed the main application structure.
 Implemented the Home page and application navigation.
 Developed concert listing, search, and filtering functionality.
 Created and organized reusable React components.
-Integrated application components and project structure.
 Managed styling, theme updates, and overall UI design.
-Performed debugging, testing, and feature improvements.
+
+Milestone 2 (Express, MongoDB, authentication, deployment):
+Set up the Express server and the MongoDB Atlas connection with Mongoose.
+Implemented the User model and authentication: register, login, logout and current-user routes, with bcrypt password hashing.
+Implemented session-cookie authentication (express-session with a MongoDB session store) and the requireAuth middleware.
+Configured CORS and production cookie settings for the deployed API.
+Built the React API wrapper (api.js) and AuthContext, and connected Login, Register and the Header (greeting, Logout) to the API.
+Connected the Home page to the API with loading, error and empty states.
+Merged the milestone2 branch into main and resolved the merge conflicts in Home, ConcertList and ConcertCard.
+Styled the Add/Edit forms (type dropdown, error messages, card action buttons) and added the optional image URL field to the Edit form.
+Changed the sort default and the Reset behaviour to "Default order".
+Helped deploy the API on Render, configured environment variables and tested the deployed app.
+Tested registration, login, add, edit and delete, and owner-only access.
 
 Important files or features:
 
-Home page
-Header and navigation
-ConcertList component
-ConcertCard component
-FilterControls component
-Application routing
-Concert data management
-Application integration and structure
+Server index.js, User model, auth routes, requireAuth middleware
+api.js and AuthContext
+Login, Register and Header
+Home page (data loading and states)
+FilterControls, ConcertList and ConcertCard integration
+Application routing and styling (index.css)
 
 Representative commits or pull requests:
 
 Initial setup: React app, routing, data, components.
 Add components and styling.
-Add components, styling and images.
-Fix component names, image paths and remove duplicate folder.
 Rename ConcertList component.
-Change theme to navy and purple.
+Add server dependencies to package.json.
+Merge milestone2 into main.
+Add card actions style.
+Style type dropdown in concert forms.
+Add image URL field to edit concert form.
+Default order on load and reset.
