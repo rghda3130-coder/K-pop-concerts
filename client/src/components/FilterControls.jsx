@@ -2,7 +2,7 @@ function FilterControls({ search, setSearch, type, setType, sortBy, setSortBy })
   function handleReset() {
     setSearch("");
     setType("All");
-    setSortBy("artist");
+    setSortBy("id");
   }
 
   return (

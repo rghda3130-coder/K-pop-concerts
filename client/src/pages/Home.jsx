@@ -12,7 +12,7 @@ function Home() {
   const [actionError, setActionError] = useState("");
   const [search, setSearch] = useState("");
   const [type, setType] = useState("All");
-  const [sortBy, setSortBy] = useState("artist");
+  const [sortBy, setSortBy] = useState("id");
 
   // يجيب الحفلات من السيرفر مرة وحدة
   useEffect(() => {
