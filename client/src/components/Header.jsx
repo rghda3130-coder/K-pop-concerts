@@ -1,4 +1,4 @@
-import { NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 function Header() {
@@ -12,7 +12,9 @@ function Header() {
 
   return (
     <header className="header">
-      <h1 className="logo">K-Pop Concerts</h1>
+     <h1 className="logo">
+  <Link to="/">K-Pop Concerts</Link>
+</h1>
 
       <nav className="nav-links">
         <NavLink to="/" end>Home</NavLink>
